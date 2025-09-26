@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "782763090366",
+    "project_id": "taskflow-e6f6a",
+    "storage_bucket": "taskflow-e6f6a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782763090366:android:f3d015eb3ceb9389b619ef",
+        "android_client_info": {
+          "package_name": "com.example.taskflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "782763090366-2m6kna0vnf5tkvcjkn37qofrufjc6099.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.taskflow",
+            "certificate_hash": "a41ad15654abd23d46012fdb748b5ce2ae9dd11b"
+          }
+        },
+        {
+          "client_id": "782763090366-h97a6cal1buscj9gcv7h4g6d5cbcrhco.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWn_kHByr394lpjoY5aS2R6jYObeV0xbU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "782763090366-h97a6cal1buscj9gcv7h4g6d5cbcrhco.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
