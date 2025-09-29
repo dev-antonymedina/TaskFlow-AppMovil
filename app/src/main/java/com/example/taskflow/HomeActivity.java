@@ -12,6 +12,8 @@ import com.example.taskflow.adapters.TareaAdapter;
 import com.example.taskflow.models.Tarea;
 import com.example.taskflow.utils.TareaDB;
 import com.example.taskflow.utils.Utils;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +23,7 @@ public class HomeActivity extends AppCompatActivity {
     RecyclerView recyclerTareas;
     Button btnAgregarTarea, btnVerCompletadas, btnCerrarSesion;
 
-    ArrayList<Tarea> listaTareas;
+    List<Tarea> listaTareas;
     TareaAdapter adaptador;
 
     @Override
@@ -35,12 +37,9 @@ public class HomeActivity extends AppCompatActivity {
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
 
         listaTareas = new ArrayList<>();
-        adaptador = new TareaAdapter(listaTareas, HomeActivity.this);
+        adaptador = new TareaAdapter(listaTareas, this, true); // 👈 true = mostrar botón editar
         recyclerTareas.setLayoutManager(new LinearLayoutManager(this));
         recyclerTareas.setAdapter(adaptador);
-
-        // 🚀 cargar solo pendientes
-//       cargarTareas();
 
         btnAgregarTarea.setOnClickListener(v -> {
             startActivity(new Intent(HomeActivity.this, CrearTareaActivity.class));
@@ -57,15 +56,14 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-
     private void cargarTareas() {
         new Thread(() -> {
-            listaTareas = new ArrayList<>(TareaDB.getDatabase(this).tareaDao().obtenerPendientes());
+            List<Tarea> pendientes = TareaDB.getDatabase(this).tareaDao().obtenerPendientes();
 
             runOnUiThread(() -> {
-                adaptador = new TareaAdapter(listaTareas, HomeActivity.this);
-                recyclerTareas.setLayoutManager(new LinearLayoutManager(this));
-                recyclerTareas.setAdapter(adaptador);
+                listaTareas.clear();
+                listaTareas.addAll(pendientes);
+                adaptador.notifyDataSetChanged(); // 👈 refresca sin recrear el adapter
             });
         }).start();
     }
@@ -73,7 +71,6 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // 👌 recargar siempre que volvamos de CrearTareaActivity
-        cargarTareas();
+        cargarTareas(); // 👌 siempre refresca al volver
     }
 }

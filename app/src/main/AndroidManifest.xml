@@ -48,5 +48,10 @@
             android:name=".HomeActivity"
             android:exported="false" />
 
+        <!-- Editar tarea -->
+        <activity
+            android:name=".EditarTareaActivity"
+            android:exported="false" />
+
     </application>
 </manifest>

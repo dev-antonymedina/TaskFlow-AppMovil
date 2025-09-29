@@ -20,8 +20,7 @@ public class TareasCompletadasActivity extends AppCompatActivity {
     private RecyclerView recyclerCompletadas;
     private TareaAdapter adapter;
     private List<Tarea> listaCompletadas;
-    Button btnRegresar;
-
+    private Button btnRegresar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,25 +32,31 @@ public class TareasCompletadasActivity extends AppCompatActivity {
         recyclerCompletadas.setLayoutManager(new LinearLayoutManager(this));
 
         listaCompletadas = new ArrayList<>();
-        adapter = new TareaAdapter(listaCompletadas, this);
+        adapter = new TareaAdapter(listaCompletadas, this, false); // 👈 false = sin botón editar
         recyclerCompletadas.setAdapter(adapter);
 
         cargarTareasCompletadas();
 
         btnRegresar.setOnClickListener(v -> {
-            startActivity(new Intent(TareasCompletadasActivity.this, HomeActivity.class));
+            finish(); // 👈 mejor finish() que startActivity(), así regresas al Home
         });
-
     }
 
     private void cargarTareasCompletadas() {
         new Thread(() -> {
-            listaCompletadas = TareaDB.getDatabase(this).tareaDao().obtenerCompletadas();
+            List<Tarea> completadas = TareaDB.getDatabase(this).tareaDao().obtenerCompletadas();
 
             runOnUiThread(() -> {
-                adapter = new TareaAdapter(listaCompletadas, this);
-                recyclerCompletadas.setAdapter(adapter);
+                listaCompletadas.clear();
+                listaCompletadas.addAll(completadas);
+                adapter.notifyDataSetChanged();
             });
         }).start();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarTareasCompletadas(); // 👌 refrescar al volver
     }
 }
